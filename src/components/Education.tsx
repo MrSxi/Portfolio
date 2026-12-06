@@ -42,6 +42,26 @@ export function Education() {
             ))}
           </div>
 
+          {/* In-progress modules, shown in the accent colour so they read as current. */}
+          <div className="border-b border-line/60 p-7 sm:p-9">
+            <h4 className="label mb-4">
+              Currently Taking, {education.currentSemester}
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {education.currentCourses.map((course, i) => (
+                <motion.span
+                  key={course}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.2 + i * 0.05, duration: 0.35 }}
+                  className="tag tag-accent"
+                >
+                  {course}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+
           <div className="p-7 sm:p-9">
             <h4 className="label mb-4">Relevant Coursework</h4>
             <div className="flex flex-wrap gap-2">

@@ -40,9 +40,9 @@ I'm fluent in Python, Java, and C++, with hands-on experience in database design
     "Cybersecurity",
   ],
   stats: [
-    { label: "Projects Built", value: 11 },
+    { label: "Projects Built", value: 14 },
     { label: "Certifications", value: 21 },
-    { label: "Academic Awards", value: 5 },
+    { label: "Academic Awards", value: 6 },
     { label: "CGPA", value: 3.8, suffix: "" },
   ],
 };
@@ -60,6 +60,15 @@ export const education = {
   period: "August 2023 – May 2027",
   expectedGraduation: "2027",
   cgpa: "3.8",
+  currentSemester: "Fall 2026",
+  // Modules in progress this semester. Data Science leads the list.
+  currentCourses: [
+    "Data Science (CSAI 351)",
+    "Senior Design Project I",
+    "Software Engineering",
+    "Programming Languages",
+    "Information Security and Privacy",
+  ],
   coursework: [
     "Artificial Intelligence",
     "Data Science",
@@ -185,6 +194,55 @@ export interface Project {
 
 // Ordered chronologically, newest first.
 export const projects: Project[] = [
+  {
+    title: "Codec-Aware Deepfake Detection for Fraud Call Screening",
+    description:
+      "A security tool that screens a phone call for a synthetic voice, marks which seconds look fake, and keeps false alarms inside a stated budget.",
+    longDescription:
+      "Senior design project at AURAK, built by a team of six. Published deepfake detectors are trained on clean studio audio, while fraud arrives over a phone line where G.711, GSM, AMR or Opus have already stripped out much of what those detectors rely on. Measured here, the standard 16 kHz recipe drops to near chance once it meets a phone line. This system trains through the channel at 8 kHz instead, then tests on real telephone transmissions and on speech recorded in ordinary rooms. An operator uploads a clip or screens a live call and gets a calibrated score, the seconds that look synthetic, and a plain statement of what the model cannot tell.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "Audio Processing",
+      "Model Calibration",
+      "ASVspoof",
+    ],
+    category: "AI",
+    period: "Sep 2026 – Present",
+    ongoing: true,
+    highlights: [
+      "Reaches 5.32% equal error rate on real telephone transmissions in ASVspoof 2021 LA, against 9.25% for the organisers' best baseline",
+      "Holds 5.3 to 7.4% EER across 17 codec conditions, where the standard 16 kHz recipe scores 33.6 to 58.2% and chance is 50%",
+      "Flags 0.0 to 0.8% of genuine calls against a 2% false-alarm budget set on separate speakers",
+      "Catches 52.7 to 71.9% of fully synthetic calls, with 11 of the 13 attack types unseen during training",
+      "Puts the flag on the synthetic part in 96.2 to 100% of the partly synthetic calls it catches",
+      "Reports its weak spots in the same table: partly synthetic calls are caught 17.4 to 26.0% of the time, and 28.9% of genuine Arabic speech from FLEURS is wrongly flagged",
+    ],
+  },
+  {
+    title: "Early Warning of Students at Risk (CSAI 351)",
+    description:
+      "Data Science course project. One pipeline predicts course failure at five points in a term across three public education datasets, with an advisor dashboard on top.",
+    longDescription:
+      "Data Science course project at AURAK under Dr. Lobna Nassar, run by six students working in dataset pairs. At the end of teaching week 0, 4, 8, 12 or 16, the model predicts whether a student will fail or withdraw from a course using only the records that existed on that day. I worked the OULAD data with Rahmet Gudeta and built the advisor dashboard the whole team used. The second part of the project is a language notebook that sorts 1,200 reviews of an online learning platform into rating categories from the review text alone.",
+    technologies: [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "NLP",
+      "FastAPI",
+      "Data Visualization",
+    ],
+    category: "Data Science",
+    period: "Sep 2026 – Dec 2026",
+    highlights: [
+      "One pipeline applied to OULAD, KU Leuven and SED, one dataset per team pair",
+      "Predictions read only the records available on the cut-off day, so later information cannot leak in",
+      "Dashboard runs as three instances side by side, one per dataset. Each has a class view with risk tiers and a priority list, plus a per-student page showing risk across weeks, the reasons behind it and a downloadable report",
+      "Part two sorts 1,200 platform reviews into five rating categories from text alone",
+    ],
+  },
   {
     title: "AURAK Research Grants Dashboard",
     description:
@@ -457,6 +515,21 @@ export const experiences: Experience[] = [
       "Similarity Search",
       "Knowledge Graphs",
     ],
+  },
+  {
+    title: "Treasurer, Student Government Association",
+    company: "American University of Ras Al Khaimah",
+    location: "Ras Al Khaimah, UAE",
+    period: "May 2026 – September 2026",
+    type: "Leadership",
+    description:
+      "Elected to the Student Government Association Executive Board and responsible for its finances.",
+    responsibilities: [
+      "Managed SGA finances, including budgeting, fund allocation and account reconciliation",
+      "Kept financial records, expenditure reports and audit documentation for student organizations and committees",
+      "Presented financial updates and resource plans to the Executive Board and to university administration",
+    ],
+    technologies: ["Budgeting", "Financial Reporting", "Governance"],
   },
   {
     title: "Mobile Planner Intern",
@@ -826,6 +899,12 @@ export const achievements: Achievement[] = [
     icon: "👑",
     downloadUrl: "/awards/presidents-list-spring-2026.pdf",
     featured: true,
+  },
+  {
+    title: "Merit Scholarships, 2023 to 2026",
+    description:
+      "Tuition awards from AURAK across every year of the degree, rising from 40% in 2023 and 2024 to a 50% waiver in 2025 and 60% in 2026.",
+    icon: "🎓",
   },
   {
     title: "Dean's List, Fall 2023",
